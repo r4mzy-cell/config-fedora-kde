@@ -67,6 +67,7 @@ copy_file "$REPO_DIR/.config/dolphinrc" "$HOME_DIR/.config/dolphinrc"
 copy_file "$REPO_DIR/.config/kactivitymanagerdrc" "$HOME_DIR/.config/kactivitymanagerdrc"
 copy_file "$REPO_DIR/.config/bluedevilglobalrc" "$HOME_DIR/.config/bluedevilglobalrc"
 copy_file "$REPO_DIR/.config/powermanagementprofilesrc" "$HOME_DIR/.config/powermanagementprofilesrc"
+copy_file "$REPO_DIR/.config/.bashrc" "$HOME_DIR/.bashrc"
 
 # Autostart
 copy_file "$REPO_DIR/.config/autostart/9router.desktop" "$HOME_DIR/.config/autostart/9router.desktop"
@@ -144,3 +145,4 @@ echo "  • Win11 icon themes"
 echo "  • Systemd service (wallpaper-selector)"
 echo "  • Autostart entries"
 echo "  • App configs (konsole, dolphin, spectacle, bluetooth, power)"
+echo "  • Shell config (.bashrc with fastfetch)"

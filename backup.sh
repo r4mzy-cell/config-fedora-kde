@@ -58,6 +58,7 @@ copy_file "$HOME_DIR/.config/dolphinrc" "$REPO_DIR/.config/dolphinrc"
 copy_file "$HOME_DIR/.config/kactivitymanagerdrc" "$REPO_DIR/.config/kactivitymanagerdrc"
 copy_file "$HOME_DIR/.config/bluedevilglobalrc" "$REPO_DIR/.config/bluedevilglobalrc"
 copy_file "$HOME_DIR/.config/powermanagementprofilesrc" "$REPO_DIR/.config/powermanagementprofilesrc"
+copy_file "$HOME_DIR/.bashrc" "$REPO_DIR/.config/.bashrc"
 
 # Autostart
 copy_file "$HOME_DIR/.config/autostart/9router.desktop" "$REPO_DIR/.config/autostart/9router.desktop"
