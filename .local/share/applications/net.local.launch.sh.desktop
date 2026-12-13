@@ -1,0 +1,7 @@
+[Desktop Entry]
+Exec=/home/r4mzy/.local/share/wallpaper-selector/launch.sh
+Name=Wallpaper Strip Selector
+NoDisplay=true
+StartupNotify=false
+Type=Application
+X-KDE-GlobalAccel-CommandShortcut=true

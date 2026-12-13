@@ -1,0 +1,44 @@
+# KDE Plasma Config Backup - Git Ignore
+
+# Backup scripts output (if any)
+*.log
+*.bak
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# Editor directories
+.vscode/
+.idea/
+*.sublime-*
+
+# KDE specific - don't backup these (machine-specific or sensitive)
+.config/kdeconnect/certificate.pem
+.config/kdeconnect/privateKey.pem
+.config/kwalletd5rc
+.config/kwalletrc
+
+# Local machine-specific configs that should not be restored blindly
+.config/kwinoutputconfig.json  # Monitor config - may differ per machine
+
+# Wallpaper video files (too large, user-specific)
+.local/share/wallpaper-selector/thumbs/*.jpg
+.local/share/wallpaper-selector/*.mp4
+
+# Cache directories
+.cache/
+.local/share/Trash/
+
+# Package lock files (if any node projects)
+package-lock.json
+
+# Systemd runtime
+run/
