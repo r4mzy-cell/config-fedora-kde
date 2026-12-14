@@ -2,7 +2,7 @@
 # ================================================
 # Repo: git@github.com:r4mzy-cell/config-fedora-kde.git
 # Branch: master
-# Last Updated: 2026-12-14
+# Last Updated: 2026-12-14 (commit 626c4fbd)
 
 ## Quick Commands
 # -----------------
@@ -63,10 +63,11 @@ git push origin master
 
 ### Systemd User Services
 - Enabled: dbus-broker, obex, wireplumber, xdg-user-dirs, pipewire, snapd, grub-boot-success, systemd-tmpfiles-clean
-- Custom overrides:
-    - wallpaper-selector.service
-    - plasma-plasmashell.service.d/splash-delay.conf
-    - xdg-desktop-autostart.target.d/wait-plasma.conf
+- Custom overrides (in ~/.config/systemd/user/):
+    - user/wallpaper-selector.service
+    - user/plasma-plasmashell.service.d/splash-delay.conf
+    - user/xdg-desktop-autostart.target.d/wait-plasma.conf
+    - user/app-.service.d/wait-plasmashell.conf
 
 ### Shell Config
 - .bashrc                 # PATH exports, fastfetch on interactive, alias kelurahan
@@ -154,15 +155,24 @@ git push origin master
 ## Git Notes
 # ---------
 # Large binary assets EXCLUDED via .gitignore:
-# - kde-backup/local-share/plasma/look-and-feel/
-# - kde-backup/local-share/plasma/desktoptheme/
-# - kde-backup/local-share/icons/
-# - kde-backup/local-share/aurorae/themes/
-# - kde-backup/local-share/sddm/themes/
-# - kde-backup/local-share/wallpapers/
-# - kde-backup/local-share/plasma/wallpapers/luisbocanegra.smart.video.wallpaper.reborn/
+# - kde-backup/local-share/plasma/look-and-feel/       # 188M (Sweet, Sweet-Mars themes)
+# - kde-backup/local-share/plasma/desktoptheme/        # 4.4M (Ant-Dark, Sweet themes)
+# - kde-backup/local-share/icons/                      # 114M (Win11-black, candy-icons, etc.)
+# - kde-backup/local-share/aurorae/themes/             # Window decorations
+# - kde-backup/local-share/sddm/themes/                # SDDM themes
+# - kde-backup/local-share/wallpapers/                 # Static wallpapers
+# - kde-backup/local-share/plasma/wallpapers/luisbocanegra.smart.video.wallpaper.reborn/  # Video wallpaper plugin
 
-# Reinstall from: store.kde.org, GitHub releases, Plasma Store
+# TRACKED (small configs, not themes):
+# - kde-backup/config/fastfetch/                       # Fastfetch config + combined-logo.png (1MB)
+# - kde-backup/local-share/plasma/plasmoids/           # 6 custom plasmoids (source code)
+# - kde-backup/local-share/color-schemes/              # 4 color schemes
+# - kde-backup/local-share/konsole/                    # Konsole profiles
+# - kde-backup/local-share/plasma-systemmonitor/       # Monitor layouts
+# - kde-backup/local-share/wallpaper-selector/         # Wallpaper selector source
+# - kde-backup/local-share/plasma/splash/              # Splash theme (small)
+
+# Reinstall excluded from: store.kde.org, GitHub releases, Plasma Store
 
 ## Repository Structure
 # ---------------------
