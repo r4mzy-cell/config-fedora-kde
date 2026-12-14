@@ -1,0 +1,182 @@
+# KDE Plasma Configuration Backup - Fedora Linux
+# ================================================
+# Repo: git@github.com:r4mzy-cell/config-fedora-kde.git
+# Branch: master
+# Last Updated: 2026-12-14
+
+## Quick Commands
+# -----------------
+# Backup current config:
+./backup-kde.sh
+
+# Commit changes to git:
+./commit-backup.sh
+
+# Push to GitHub:
+git push origin master
+
+# Restore on new machine:
+./restore-kde.sh
+
+## What's Backed Up
+# ------------------
+
+### ~/.config/ (343K)
+- kdeglobals              # Global theme: Sweet-Mars colors, Win11-black-dark icons, Breeze cursors
+- kglobalshortcutsrc      # Custom shortcuts (Meta+W Overview, Meta+G Grid, Meta+M Wallpaper, Meta+C Cube, Meta+T Tiling)
+- kwinrc                  # KWin effects: Cube, Magic Lamp, Wobbly Windows, Translucency, Overview, Grid, Tiling (25/50/25 on 4 desktops)
+- kwinoutputconfig.json   # Display: eDP-1 1920x1080, scale 1, VRR off
+- kwinrulesrc             # Window rules (empty)
+- kscreenlockerrc         # Lockscreen: custom wallpaper (lockscreen-r1999-frame.jpg)
+- plasma-org.kde.plasma.desktop-appletsrc  # FULL panel layout + desktop widgets
+- plasmanotifyrc          # Notification settings
+- kded5rc                 # KDE daemon config
+- kdeconnect/             # KDE Connect config (no certs)
+- akonadi*, baloo*, bluedevil*, discoverrc, dolphinrc, gwenviewrc, katevirc, konsolerc, etc.
+- gtk-3.0/, gtk-4.0/      # Breeze GTK theme + Win11-black-dark icons
+- qt6ct/                  # Qt6 config (qt6ct.conf)
+- autostart/              # 9router.desktop
+- plasma-workspace/env/   # Environment scripts
+- fontconfig/             # Font config
+- fastfetch/              # Fastfetch config + custom logo (combined-logo.png)
+
+### ~/.local/share/ (412M - large assets excluded from git via .gitignore)
+- plasma/plasmoids/       # 6 CUSTOM PLASMOIDS:
+    1. com.github.prayag2.modernclock          # Modern Clock
+    2. KdeControlStation                       # KDE Control Station
+    3. AndromedaLauncher                       # Andromeda Launcher
+    4. luisbocanegra.panel.colorizer           # Panel Colorizer (Sky preset)
+    5. com.github.zren.commandoutput           # Command Output
+    6. luisbocanegra.audio.visualizer          # Audio Visualizer
+- plasma/wallpapers/      # Smart Video Wallpaper Reborn (luisbocanegra.smart.video.wallpaper.reborn)
+- plasma/look-and-feel/   # Sweet, Sweet-Mars, Sweet-Ambar-Blue, Sweet-mars (EXCLUDED - 188M)
+- plasma/desktoptheme/    # Ant-Dark, Sweet, Sweet-Ambar-Blue, Sweet-mars (EXCLUDED - 4.4M)
+- plasma/splash/          # fork-fastfetch-splash
+- aurorae/themes/         # Window decorations (EXCLUDED)
+- color-schemes/          # Ant-Dark.colors, Sweet.colors, Sweet-Mars.colors, SweetAmbarBlue.colors
+- icons/                  # Ant-Dark, candy-icons, Win11-black, Win11-black-dark (EXCLUDED - 114M)
+- wallpapers/             # Static wallpapers (EXCLUDED)
+- wallpaper-selector/     # Custom Qt overlay wallpaper selector
+- sddm/themes/            # SDDM themes (EXCLUDED)
+- konsole/                # Breeze.colorscheme, Profile 1.profile, Fastfetchwidget.profile
+- plasma-systemmonitor/   # overview.page, processes.page, applications.page
+
+### Systemd User Services
+- Enabled: dbus-broker, obex, wireplumber, xdg-user-dirs, pipewire, snapd, grub-boot-success, systemd-tmpfiles-clean
+- Custom overrides:
+    - wallpaper-selector.service
+    - plasma-plasmashell.service.d/splash-delay.conf
+    - xdg-desktop-autostart.target.d/wait-plasma.conf
+
+### Shell Config
+- .bashrc                 # PATH exports, fastfetch on interactive, alias kelurahan
+- .bash_profile
+- .bash_logout
+
+## Panel Layout (from plasma-org.kde.plasma.desktop-appletsrc)
+# ---------------------------------------------------------------
+# Containment 1: Desktop (Folder View)
+#   - Wallpaper: Video (vagabon-miyamoto-musashi.1920x1080.mp4)
+#   - Widget: Modern Clock (com.github.prayag2.modernclock)
+#   - Desktop icons: vscode, zen-browser, zen-kelurahan, opencode, spotify, gemini
+#
+# Containment 2: Top Panel (org.kde.panel)
+#   Widgets (left to right):
+#   1. Kickoff Application Launcher (org.kde.plasma.kickoff)
+#   2. Panel Colorizer (luisbocanegra.panel.colorizer) - Sky preset
+#   3. Panel Spacer
+#   4. Digital Clock (org.kde.plasma.digitalclock) - 24h, seconds always
+#   5. Panel Spacer
+#   6. Battery (org.kde.plasma.battery) - show percentage
+#   7. System Tray (org.kde.plasma.systemtray)
+#      Tray widgets: Clipboard, Volume, Brightness, Networks, Show hidden
+#   8. (Hidden in tray): Clipboard, Volume, Brightness, Networks
+
+## KWin Effects Enabled
+# ----------------------
+- cube: Cube animation (Meta+C)
+- glide: Glide
+- magiclamp: Magic Lamp minimize (150ms)
+- scale: Scale (disabled)
+- sheet: Sheet
+- squash: Squash (disabled)
+- translucency: Translucent windows/menus (95% combobox, 98% dialogs, 92% menus)
+- wobblywindows: Wobbly windows (advanced mode, stiffness 3)
+
+## Tiling Layout (All 4 Virtual Desktops)
+# ---------------------------------------
+# 3-zone horizontal: 25% | 50% | 25%
+# Toggle editor: Meta+T
+# Switch desktop: Meta+F1-F4 / Meta+Ctrl+Arrow
+
+## Video Wallpaper
+# -----------------
+# Source: /run/media/r4mzy/DATA/wallpaper/vagabon-miyamoto-musashi.1920x1080.mp4
+# Plugin: luisbocanegra.smart.video.wallpaper.reborn
+
+## Pre-Restore Requirements (Run Before ./restore-kde.sh)
+# --------------------------------------------------------
+# 1. Install Fedora packages:
+#    sudo dnf install plasma-workspace plasma-desktop kde-gtk-config qt6ct breeze-gtk google-noto-sans-fonts mpv ffmpeg
+
+# 2. Install custom plasmoids (via Plasma Store or GitHub):
+#    - Modern Clock (prayag2/kde_modernclock)
+#    - KDE Control Station (EliverLara/kde-control-station)
+#    - Andromeda Launcher (EliverLara/AndromedaLauncher)
+#    - Panel Colorizer (luisbocanegra/plasma-panel-colorizer)
+#    - Command Output (zren/plasma-commandoutput)
+#    - Audio Visualizer (luisbocanegra/audio-visualizer)
+#    - Smart Video Wallpaper (luisbocanegra/smart-video-wallpaper)
+
+# 3. Install themes/icons (manual download):
+#    - Sweet-Mars Look & Feel → ~/.local/share/plasma/look-and-feel/
+#    - Win11-black-dark Icons → ~/.local/share/icons/
+#    - Aurorae Themes (Sweet, Sweet-Mars) → ~/.local/share/aurorae/themes/
+
+# 4. Video wallpaper file:
+#    mkdir -p /run/media/r4mzy/DATA/wallpaper/
+#    # Place vagabon-miyamoto-musashi.1920x1080.mp4 there
+
+## Verification After Restore
+# ----------------------------
+# [ ] All 6 plasmoids appear in "Add Widgets"
+# [ ] Panel layout matches (Kickoff → Colorizer → Spacers → Clock → Battery → Tray)
+# [ ] KWin effects work: Meta+C (Cube), Meta+W (Overview), Meta+G (Grid), Meta+D (Desktop)
+# [ ] Tiling works: Meta+T opens editor, 3-zone layout on all 4 desktops
+# [ ] Shortcuts work: Meta+M (Wallpaper Selector)
+# [ ] Video wallpaper plays on desktop
+# [ ] Lockscreen shows custom wallpaper
+# [ ] GTK apps use Breeze theme + Win11 icons
+# [ ] Konsole shows fastfetch on startup
+# [ ] Fastfetch shows custom logo (combined-logo.png)
+# [ ] Systemd: systemctl --user status wallpaper-selector
+
+## Git Notes
+# ---------
+# Large binary assets EXCLUDED via .gitignore:
+# - kde-backup/local-share/plasma/look-and-feel/
+# - kde-backup/local-share/plasma/desktoptheme/
+# - kde-backup/local-share/icons/
+# - kde-backup/local-share/aurorae/themes/
+# - kde-backup/local-share/sddm/themes/
+# - kde-backup/local-share/wallpapers/
+# - kde-backup/local-share/plasma/wallpapers/luisbocanegra.smart.video.wallpaper.reborn/
+
+# Reinstall from: store.kde.org, GitHub releases, Plasma Store
+
+## Repository Structure
+# ---------------------
+# config-fedora/
+# ├── backup-kde.sh         # Backup script
+# ├── restore-kde.sh        # Restore script (with safety confirmations)
+# ├── commit-backup.sh      # Git commit helper
+# ├── README.md             # Full documentation
+# ├── prompt.txt            # This file
+# ├── .gitignore            # Excludes large assets
+# └── kde-backup/           # Backup data (tracked by git)
+#     ├── config/
+#     ├── local-share/
+#     ├── systemd/
+#     ├── shell/
+#     ├── metadata/
+#     └── logs/
