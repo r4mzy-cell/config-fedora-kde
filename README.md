@@ -109,6 +109,85 @@ git push -u origin main
    - [GitHub releases](https://github.com/EliverLara)
    - [Plasma Store](https://plasma.kde.org)
 
+## 📋 Pre-Restore Requirements (Install First)
+
+Before running `./restore-kde.sh`, ensure these are installed on the target system:
+
+### Required Packages (Fedora)
+```bash
+# Core Plasma
+sudo dnf install plasma-workspace plasma-desktop kde-gtk-config \
+  plasma-nm powerdevil kscreen kwin wayland \
+  konsole dolphin kate gwenview okular spectacle \
+  kde-cli-tools systemsettings kinfocenter
+
+# KWin effects & tiling (already in plasma-workspace)
+# Video wallpaper dependencies
+sudo dnf install mpv ffmpeg
+
+# Qt6 config tool
+sudo dnf install qt6ct
+
+# GTK theming
+sudo dnf install breeze-gtk breeze-icon-theme
+
+# Font (used in config)
+sudo dnf install google-noto-sans-fonts
+```
+
+### Custom Plasmoids (Install via Plasma Store or manually)
+| Plasmoid | Install Method |
+|----------|----------------|
+| **Modern Clock** | Plasma Store → "Modern Clock" atau `kpackagetool6 -t Plasma/Applet --install com.github.prayag2.modernclock` |
+| **KDE Control Station** | Plasma Store → "KDE Control Station" atau GitHub: `EliverLara/kde-control-station` |
+| **Andromeda Launcher** | Plasma Store → "Andromeda Launcher" atau GitHub: `EliverLara/AndromedaLauncher` |
+| **Panel Colorizer** | Plasma Store → "Panel Colorizer" atau GitHub: `luisbocanegra/plasma-panel-colorizer` |
+| **Smart Video Wallpaper** | GitHub: `luisbocanegra/smart-video-wallpaper` (belum di Plasma Store) |
+
+### Themes & Icons (Install manually - not in repos)
+```bash
+# Sweet-Mars Look & Feel (from EliverLara)
+# Download from: https://github.com/EliverLara/Sweet-KDE
+# Extract to ~/.local/share/plasma/look-and-feel/
+
+# Win11-black-dark Icons
+# Download from: https://github.com/vinceliuice/Win11-icon-theme
+# Run: ./install.sh -t dark
+
+# Ant-Dark / Candy Icons
+# From store.kde.org or GitHub
+
+# Aurorae Themes (Sweet, Sweet-Mars)
+# Download from store.kde.org → "Aurorae Themes"
+```
+
+### Systemd User Services (Auto-restored)
+The backup includes custom service overrides in `systemd/user-overrides/`:
+- `wallpaper-selector.service` - Custom wallpaper daemon
+- `plasma-plasmashell.service.d/splash-delay.conf` - Splash screen delay
+- `xdg-desktop-autostart.target.d/wait-plasma.conf` - Wait for Plasma ready
+
+These will be restored automatically by `./restore-kde.sh`.
+
+### Video Wallpaper File
+```bash
+# Required at this exact path (update plasma-org.kde.plasma.desktop-appletsrc if different):
+mkdir -p /run/media/r4mzy/DATA/wallpaper/
+# Place: vagabon-miyamoto-musashi.1920x1080.mp4
+```
+
+### Verification Checklist After Restore
+- [ ] All 4 custom plasmoids appear in "Add Widgets"
+- [ ] Panel layout matches (Kickoff → Clock → Colorizer → Spacers → Tray → Clock → Battery)
+- [ ] KWin effects enabled: Cube, Magic Lamp, Wobbly, Translucency, Overview, Grid
+- [ ] Tiling works: Meta+T opens editor, 3-zone layout on all 4 desktops
+- [ ] Shortcuts work: Meta+W, Meta+G, Meta+D, Meta+M, Meta+C
+- [ ] Video wallpaper plays on desktop
+- [ ] Lockscreen shows custom wallpaper
+- [ ] GTK apps use Breeze theme + Win11 icons
+- [ ] Konsole uses saved profile
+- [ ] Systemd services: `systemctl --user status wallpaper-selector`
+
 ## 📋 Systemd Services Managed
 
 - `wallpaper-selector.service` - Custom wallpaper selector daemon
