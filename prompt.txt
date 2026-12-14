@@ -2,7 +2,7 @@
 # ================================================
 # Repo: git@github.com:r4mzy-cell/config-fedora-kde.git
 # Branch: master
-# Last Updated: 2026-12-14 (commit ae0bc72e)
+# Last Updated: 2026-12-14 (commit e32f0171)
 
 ## Quick Commands
 # -----------------
@@ -152,10 +152,37 @@ git push origin master
 # Source: /run/media/r4mzy/DATA/wallpaper/vagabon-miyamoto-musashi.1920x1080.mp4
 # Plugin: luisbocanegra.smart.video.wallpaper.reborn
 
+## Three Screen Layers (Lock / Splash / Boot)
+# -------------------------------------------
+# 1. LOCK SCREEN (KDE Plasma - user session)
+#    Config: ~/.config/kscreenlockerrc (BACKED UP)
+#    Wallpaper: file:///home/r4mzy/Videos/lockscreen-r1999-frame.jpg
+#    Daemon: Autolock=false, Timeout=0
+#    Restore: Auto via ./restore-kde.sh
+#
+# 2. SPLASH SCREEN (KDE Plasma - login/desktop init)
+#    Theme: fork-fastfetch-splash (DeadIndian fork of fastfetch-kde-splash)
+#    Location: ~/.local/share/plasma/splash/fork-fastfetch-splash/ (BACKED UP)
+#    Metadata: MIT license, Plasma 6.0, main script: Splash.qml
+#    Preview: contents/previews/splash.png
+#    Select: System Settings → Startup & Shutdown → Splash Screen
+#    Restore: Auto via ./restore-kde.sh
+#
+# 3. BOOT LOADING SCREEN (Plymouth - system-wide, early boot)
+#    Theme: huntShowdown-plymouth (173 frames, ~15MB, animated PNG sequence)
+#    Location: /usr/share/plymouth/themes/huntShowdown-plymouth/ (BACKED UP to kde-backup/config/plymouth/)
+#    Config: /etc/plymouth/plymouthd.conf (Theme=huntShowdown-plymouth) (BACKED UP)
+#    Media: 1920x1080/ezgif-frame-001.png through ezgif-frame-173.png
+#    Restore: MANUAL (requires sudo):
+#      sudo cp -r kde-backup/config/plymouth/themes/huntShowdown-plymouth /usr/share/plymouth/themes/
+#      sudo cp kde-backup/config/plymouth/plymouthd.conf /etc/plymouth/plymouthd.conf
+#      sudo plymouth-set-default-theme -R huntShowdown-plymouth
+#      sudo dracut -f  # regenerate initramfs
+
 ## Pre-Restore Requirements (Run Before ./restore-kde.sh)
 # --------------------------------------------------------
 # 1. Install Fedora packages:
-#    sudo dnf install plasma-workspace plasma-desktop kde-gtk-config qt6ct breeze-gtk google-noto-sans-fonts mpv ffmpeg
+#    sudo dnf install plasma-workspace plasma-desktop kde-gtk-config qt6ct breeze-gtk google-noto-sans-fonts mpv ffmpeg plymouth
 
 # 2. Install custom plasmoids (via Plasma Store or GitHub):
 #    - Modern Clock (prayag2/kde_modernclock)
@@ -174,6 +201,12 @@ git push origin master
 # 4. Video wallpaper file:
 #    mkdir -p /run/media/r4mzy/DATA/wallpaper/
 #    # Place vagabon-miyamoto-musashi.1920x1080.mp4 there
+
+# 5. Plymouth boot theme (system-wide, run AFTER restore with sudo):
+#    sudo cp -r kde-backup/config/plymouth/themes/huntShowdown-plymouth /usr/share/plymouth/themes/
+#    sudo cp kde-backup/config/plymouth/plymouthd.conf /etc/plymouth/plymouthd.conf
+#    sudo plymouth-set-default-theme -R huntShowdown-plymouth
+#    sudo dracut -f
 
 ## Verification After Restore
 # ----------------------------
@@ -203,6 +236,7 @@ git push origin master
 
 # TRACKED (small configs, not themes):
 # - kde-backup/config/fastfetch/                       # Fastfetch config + combined-logo.png (1MB)
+# - kde-backup/config/plymouth/                        # Plymouth theme huntShowdown-plymouth (~15MB) + plymouthd.conf
 # - kde-backup/local-share/plasma/plasmoids/           # 6 custom plasmoids (source code)
 # - kde-backup/local-share/color-schemes/              # 4 color schemes
 # - kde-backup/local-share/konsole/                    # Konsole profiles

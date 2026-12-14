@@ -1,44 +1,32 @@
-# KDE Plasma Config Backup - Git Ignore
-
-# Backup scripts output (if any)
-*.log
-*.bak
-*~
-
-# OS files
-.DS_Store
-Thumbs.db
+# Backup logs
+kde-backup/logs/
 
 # Temporary files
 *.tmp
-*.temp
 *.swp
-*.swo
+*~
 
-# Editor directories
-.vscode/
-.idea/
-*.sublime-*
+# Sensitive - never commit certificates/keys
+kde-backup/local-share/kdeconnect/*.pem
+kde-backup/config/kdeconnect/*.pem
 
-# KDE specific - don't backup these (machine-specific or sensitive)
-.config/kdeconnect/certificate.pem
-.config/kdeconnect/privateKey.pem
-.config/kwalletd5rc
-.config/kwalletrc
+# Large media files (wallpapers, videos)
+kde-backup/local-share/wallpapers/*.mp4
+kde-backup/local-share/wallpapers/*.webm
+kde-backup/local-share/plasma/wallpapers/*.mp4
+kde-backup/local-share/plasma/wallpapers/*.webm
 
-# Local machine-specific configs that should not be restored blindly
-.config/kwinoutputconfig.json  # Monitor config - may differ per machine
+# Large theme/icon binary assets (reinstall from store.kde.org or GitHub)
+kde-backup/local-share/plasma/look-and-feel/
+kde-backup/local-share/plasma/desktoptheme/
+kde-backup/local-share/icons/
+kde-backup/local-share/aurorae/themes/
+kde-backup/local-share/sddm/themes/
+kde-backup/local-share/wallpapers/
 
-# Wallpaper video files (too large, user-specific)
-.local/share/wallpaper-selector/thumbs/*.jpg
-.local/share/wallpaper-selector/*.mp4
+# Cache
+kde-backup/local-share/plasma/*/cache/
+kde-backup/config/*/cache/
 
-# Cache directories
-.cache/
-.local/share/Trash/
-
-# Package lock files (if any node projects)
-package-lock.json
-
-# Systemd runtime
-run/
+# Video wallpaper source files (large)
+kde-backup/local-share/plasma/wallpapers/luisbocanegra.smart.video.wallpaper.reborn/
