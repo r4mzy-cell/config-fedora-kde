@@ -6,12 +6,13 @@ app-opencode@81d61fb0ee4247a4a78e2ed358ec536c.service
 app-org.freedesktop.problems.applet@autostart.service
 app-org.kde.discover.notifier@autostart.service
 app-org.kde.dolphin@4e62dc5ef8a247e0a49424a95177abdc.service
+app-org.kde.dolphin@5c069b71ad2f416180152a6a6bf2fcff.service
 app-org.kde.dolphin@8bf8e7364b894c1faff6d25d1018aff8.service
 app-org.kde.kalendarac@autostart.service
 app-org.kde.kdeconnect.daemon@autostart.service
 app-org.kde.konsole@8f6e01ca48b64e97afe1044ffb05e438.service
+app-org.kde.spectacle.service
 app-org.kde.xwaylandvideobridge@autostart.service
-app-spotify\x2dportable@ef451474195147e2b74cca62cbd5a4a0.service
 app-zen\x2dbrowser\x2dportable@cfca7e31cb214beeab87fdf7cb625356.service
 at-spi-dbus-bus.service
 dbus-:1.2-org.kde.kmtpd5@0.service
