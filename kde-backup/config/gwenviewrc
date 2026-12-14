@@ -6,10 +6,12 @@ File1[$e]=$HOME/Downloads/profil angel
 File2[$e]=/run/media/r4mzy/DATA/login-screen/Full_moon_in_the_night_Sddm38/Full_moon_in_the_night_Sddm38.png
 File3[$e]=/run/media/r4mzy/DATA/login-screen/Full_moon_in_the_night_Sddm38/preview.png
 File4[$e]=/run/media/r4mzy/DATA/login-screen/Kde-plasmoid_30-Sddm/preview.png
+File5[$e]=$HOME/Downloads/—Pngtree—red wolf logo for game_5518165.png
 Name1[$e]=profil angel
 Name2[$e]=Full_moon_in_the_night_Sddm38.png
 Name3[$e]=preview.png
 Name4[$e]=preview.png
+Name5[$e]=—Pngtree—red wolf logo for game_5518165.png
 
 [SideBar]
 InformationSplitterSizes=211,244

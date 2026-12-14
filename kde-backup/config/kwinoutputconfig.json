@@ -14,7 +14,7 @@
                 "autoRotation": "InTabletMode",
                 "automaticBrightness": false,
                 "brightness": 0.7,
-                "colorPowerTradeoff": "PreferEfficiency",
+                "colorPowerTradeoff": "PreferAccuracy",
                 "colorProfileSource": "sRGB",
                 "connectorName": "eDP-1",
                 "detectedDdcCi": false,

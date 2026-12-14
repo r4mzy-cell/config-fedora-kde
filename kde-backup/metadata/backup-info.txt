@@ -1,11 +1,11 @@
 # KDE Plasma Backup Metadata
-# Generated: Mon Dec 14 03:09:03 PM WITA 2026
+# Generated: Mon Dec 14 09:43:07 PM WITA 2026
 # Host: 192.168.1.11
 # User: r4mzy
 # Kernel: 7.3.8-300.fc45.x86_64
 # Plasma Version: plasmashell 6.8.4
 # KDE Frameworks: unknown
-# Qt Version: unknown
+# Qt Version: 3.1
 # Distro: Fedora Linux 45 (KDE Plasma Desktop Edition)
 
 ## Enabled Systemd User Services
@@ -24,7 +24,9 @@ systemd-tmpfiles-clean.timer
 ## Installed Custom Plasmoids
   AndromedaLauncher
   com.github.prayag2.modernclock
+  com.github.zren.commandoutput
   KdeControlStation
+  luisbocanegra.audio.visualizer
   luisbocanegra.panel.colorizer
 
 ## Color Schemes
@@ -36,6 +38,7 @@ systemd-tmpfiles-clean.timer
 ## Icons
   Ant-Dark
   candy-icons
+  distrobox
   hicolor
   Win11-black
   Win11-black-dark

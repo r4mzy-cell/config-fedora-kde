@@ -6,6 +6,11 @@ Id_4=27b1f99b-43cf-4350-9511-a2cb41d3d4c1
 Number=4
 Rows=1
 
+[Effect-blur]
+BlurStrength=10
+NoiseStrength=10
+Saturation=396
+
 [Effect-cube]
 CubeFaceDisplacement=49
 DistanceFactor=1.65
@@ -17,12 +22,12 @@ AnimationDuration=150
 BorderActivate=5
 
 [Effect-translucency]
-ComboboxPopups=95
-Dialogs=98
+ComboboxPopups=86
+Dialogs=88
 DropdownMenus=92
 Inactive=92
 IndividualMenuConfig=true
-MoveResize=93
+MoveResize=88
 PopupMenus=92
 TornOffMenus=92
 
@@ -40,13 +45,14 @@ WobblynessLevel=3
 TopLeft=ApplicationLauncher
 
 [Plugins]
+blurEnabled=false
 cubeEnabled=true
 glideEnabled=true
 magiclampEnabled=true
 scaleEnabled=false
+screenedgeEnabled=false
 sheetEnabled=true
 squashEnabled=false
-translucencyEnabled=true
 wobblywindowsEnabled=true
 
 [TabBox]
