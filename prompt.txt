@@ -2,7 +2,7 @@
 # ================================================
 # Repo: git@github.com:r4mzy-cell/config-fedora-kde.git
 # Branch: master
-# Last Updated: 2026-12-14 (commit 626c4fbd)
+# Last Updated: 2026-12-14 (commit ae0bc72e)
 
 ## Quick Commands
 # -----------------
@@ -77,21 +77,58 @@ git push origin master
 ## Panel Layout (from plasma-org.kde.plasma.desktop-appletsrc)
 # ---------------------------------------------------------------
 # Containment 1: Desktop (Folder View)
-#   - Wallpaper: Video (vagabon-miyamoto-musashi.1920x1080.mp4)
-#   - Widget: Modern Clock (com.github.prayag2.modernclock)
+#   - formfactor=0 (Desktop), location=0
+#   - Wallpaper: Video (vagabon-miyamoto-musashi.1920x1080.mp4, also silver-dragon.3840x2160.mp4)
+#   - Wallpaper plugin: luisbocanegra.smart.video.wallpaper.reborn
+#   - Widget: Modern Clock (com.github.prayag2.modernclock) - custom appearance settings
+#   - Widget: Audio Visualizer (luisbocanegra.audio.visualizer)
 #   - Desktop icons: vscode, zen-browser, zen-kelurahan, opencode, spotify, gemini
 #
-# Containment 2: Top Panel (org.kde.panel)
+# Containment 2: Top Panel (org.kde.panel) - PRIMARY PANEL
+#   - formfactor=2 (Panel), location=3 (Top), lastScreen=0, immutability=1
+#   - wallpaperplugin=org.kde.image
+#   - AppletOrder: 3;31;68;23;69;67;7
 #   Widgets (left to right):
-#   1. Kickoff Application Launcher (org.kde.plasma.kickoff)
-#   2. Panel Colorizer (luisbocanegra.panel.colorizer) - Sky preset
-#   3. Panel Spacer
-#   4. Digital Clock (org.kde.plasma.digitalclock) - 24h, seconds always
-#   5. Panel Spacer
-#   6. Battery (org.kde.plasma.battery) - show percentage
-#   7. System Tray (org.kde.plasma.systemtray)
-#      Tray widgets: Clipboard, Volume, Brightness, Networks, Show hidden
-#   8. (Hidden in tray): Clipboard, Volume, Brightness, Networks
+#   1. Kickoff Application Launcher (id:3, org.kde.plasma.kickoff)
+#   2. Panel Colorizer (id:31, luisbocanegra.panel.colorizer) - preset "Transparent"
+#   3. Panel Spacer (id:68, org.kde.plasma.panelspacer)
+#   4. Digital Clock (id:23, org.kde.plasma.digitalclock) - 24h, seconds always, fontWeight=400
+#   5. Panel Spacer (id:67, org.kde.plasma.panelspacer)
+#   6. Battery (id:69, org.kde.plasma.battery) - showPercentage=true
+#   7. System Tray (id:7, org.kde.plasma.systemtray)
+#      Tray widgets (visible): Clipboard, Media Player, Volume, Brightness, Microphone, Networks, Show Hidden
+#      Tray applets (hidden): KScreen, Camera Indicator, Device Notifier, Dwell Clicker,
+#         Keyboard Indicator, Keyboard Layout, Input Method, Network Management, Notifications,
+#         Print Manager, Volume, Weather
+#
+# Containment 63: Bottom Panel / Dock (org.kde.panel) - SECONDARY PANEL
+#   - formfactor=2 (Panel), location=4 (Bottom), lastScreen=0, immutability=1
+#   - AppletOrder: 66;64
+#   Widgets:
+#   1. Panel Colorizer (id:66, luisbocanegra.panel.colorizer) - full config
+#   2. Icons-Only Task Manager (id:64, org.kde.plasma.icontasks)
+#      Launchers: systemsettings, discover, filemanager, opencode, zen-browser
+
+## Panel Settings (from Panel Colorizer globalSettings)
+# ----------------------------------------------------
+# stockPanelSettings (applies to both panels):
+#   position: 3 (Top) / 4 (Bottom)
+#   alignment: 2 (Center)
+#   lengthMode: fill
+#   visibility: 3 (Windows Can Cover)
+#   opacity: 2 (Adaptive)
+#   floating: false
+#   thickness: 48
+#   visible: true
+#   screen: 0
+#
+# nativePanel:
+#   background: { enabled: false, opacity: 0, shadow: true }
+#   floatingDialogs: true
+#   floatingDialogsAllowOverride: true
+#   fillAreaOnDeFloat: true
+#   hideWhenNoWidgetsAreVisible: false
+#   screenEdgeMargin: 0
 
 ## KWin Effects Enabled
 # ----------------------
@@ -141,12 +178,13 @@ git push origin master
 ## Verification After Restore
 # ----------------------------
 # [ ] All 6 plasmoids appear in "Add Widgets"
-# [ ] Panel layout matches (Kickoff → Colorizer → Spacers → Clock → Battery → Tray)
+# [ ] Panel 1 (Top): Kickoff → Colorizer → Spacers → Clock → Battery → Tray
+# [ ] Panel 2 (Bottom): Colorizer → Icons-Only Task Manager (with 5 launchers)
 # [ ] KWin effects work: Meta+C (Cube), Meta+W (Overview), Meta+G (Grid), Meta+D (Desktop)
 # [ ] Tiling works: Meta+T opens editor, 3-zone layout on all 4 desktops
 # [ ] Shortcuts work: Meta+M (Wallpaper Selector)
-# [ ] Video wallpaper plays on desktop
-# [ ] Lockscreen shows custom wallpaper
+# [ ] Video wallpaper plays on desktop (both 1920x1080 and 3840x2160 variants)
+# [ ] Lockscreen shows custom wallpaper (lockscreen-r1999-frame.jpg)
 # [ ] GTK apps use Breeze theme + Win11 icons
 # [ ] Konsole shows fastfetch on startup
 # [ ] Fastfetch shows custom logo (combined-logo.png)
