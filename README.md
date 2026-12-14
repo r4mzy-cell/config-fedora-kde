@@ -1,277 +1,126 @@
-# KDE Plasma Configuration Backup
+# KDE Plasma Configuration Backup (Fedora)
 
-Complete backup of KDE Plasma 6 configuration for Fedora Linux. Restores **100% identical** desktop environment including panel, widgets, effects, themes, shortcuts, and custom plasmoids.
+Complete backup of KDE Plasma 6 configuration for Fedora Linux, including panel layout, widgets, KWin effects, shortcuts, themes, and systemd services.
 
-## 📸 Screenshots
+## 📁 Structure
 
-*Add screenshots here after restore*
-
-## ✨ What's Included
-
-### Core KDE Configuration (`~/.config/`)
-| File | Description |
-|------|-------------|
-| `plasma-org.kde.plasma.desktop-appletsrc` | **Complete panel layout**: top panel with Kickoff launcher, Icon Tasks, Digital Clock, Panel Colorizer, Modern Clock widget on desktop |
-| `kwinrc` | **KWin effects**: Cube, Wobbly Windows, Overview, Grid View, Tiling (3-column), Electric Borders |
-| `kwinrulesrc` | Window rules (empty - ready for custom rules) |
-| `kdeglobals` | **Color scheme**: Fedora Dark, **Icons**: Win11-black-dark, **Fonts**: Noto Sans 10pt, WM colors |
-| `plasmashellrc` | Panel settings: floating, opacity, visibility, thickness for multiple panels |
-| `kglobalshortcutsrc` | **All global shortcuts**: Meta+M (wallpaper), Meta+W (overview), Meta+G (grid), Meta+T (tiling), Meta+1-9 (tasks), Meta+Arrow (quick tile), Meta+Ctrl+Arrow (virtual desktops) |
-| `kwinoutputconfig.json` | Monitor config: 1920x1080, scale 1, VRR off, HDR off, sRGB |
-
-### GTK/Qt Theming
-| File | Description |
-|------|-------------|
-| `gtk-3.0/settings.ini` | GTK3: Breeze-Dark theme, Win11-black-dark icons, Breeze cursors |
-| `gtk-4.0/settings.ini` | GTK4: Same as GTK3 |
-| `qt6ct/qt6ct.conf` | Qt6 theme config |
-| `xsettingsd/xsettingsd.conf` | XSettings daemon sync for theme/cursor/font |
-
-### Custom Plasmoids (`~/.local/share/plasma/plasmoids/`)
-| Plasmoid | Description |
-|----------|-------------|
-| `luisbocanegra.panel.colorizer` | **Panel Colorizer v8.3.0** with **35 presets** (Transparent, Blur, Neon, Dock, Carbon, etc.) - currently using **Transparent** preset with 70% opacity |
-| `com.github.prayag2.modernclock` | **Modern Clock v1.0.0** - stylish desktop clock with custom fonts/colors |
-
-### Video Wallpaper (`~/.local/share/plasma/wallpapers/`)
-| Plugin | Description |
-|--------|-------------|
-| `luisbocanegra.smart.video.wallpaper.reborn` | Smart Video Wallpaper Reborn - plays video wallpapers with day/night cycle support |
-
-### Icon Themes (`~/.local/share/icons/`)
-| Theme | Description |
-|-------|-------------|
-| `Win11-black` | Windows 11 style icons (light variant) |
-| `Win11-black-dark` | **Active** - Windows 11 style icons (dark variant) |
-
-### Systemd & Autostart
-| File | Description |
-|------|-------------|
-| `systemd/user/wallpaper-selector.service` | Auto-starts Wallpaper Strip Selector HTTP server |
-| `autostart/9router.desktop` | 9Router API proxy tray app |
-
-### Applications (`~/.local/share/applications/`)
-| File | Description |
-|------|-------------|
-| `wallpaper-selector.desktop` | Launcher for Wallpaper Strip Selector (Meta+M) |
-| `net.local.launch.sh.desktop` | Shortcut daemon entry for Meta+M |
-
-### App Configurations
-- `konsolerc` - Terminal (default profile)
-- `spectaclerc` - Screenshot tool (saves to `~/Pictures/Screenshots/`)
-- `dolphinrc` - File manager
-- `kactivitymanagerdrc` - Activity manager
-- `bluedevilglobalrc` - Bluetooth (paired devices preserved)
-- `powermanagementprofilesrc` - Power profiles (migrated to Plasma 6)
-- `kdeconnect/config` - KDE Connect (EC key algorithm)
-
-## 🚀 Quick Start
-
-### Restore on New Machine
-```bash
-# Clone the repo
-git clone https://github.com/r4mzy-cell/config-fedora-kde.git
-cd config-fedora-kde
-
-# Run restore script
-./restore.sh
-
-# Restart Plasma to apply panel/widgets
-kquitapp5 plasmashell && kstart5 plasmashell
-# OR log out and back in
 ```
+kde-backup/
+├── config/                    # ~/.config KDE settings
+│   ├── kdeglobals             # Global KDE settings (colors, fonts, icons)
+│   ├── kglobalshortcutsrc     # Global keyboard shortcuts
+│   ├── kwinrc                 # KWin window manager config (effects, tiling)
+│   ├── kwinoutputconfig.json  # Display/output configuration
+│   ├── kwinrulesrc            # Window rules
+│   ├── kscreenlockerrc        # Lock screen settings
+│   ├── plasma-org.kde.plasma.desktop-appletsrc  # Panel layout & widgets
+│   ├── plasma-workspace/env/  # Plasma environment scripts
+│   ├── autostart/             # Autostart applications
+│   ├── gtk-3.0/ & gtk-4.0/    # GTK theming (Breeze + Win11 icons)
+│   └── qt6ct/                 # Qt6 configuration
+│
+├── local-share/               # ~/.local/share Plasma data
+│   ├── plasma/plasmoids/      # Custom plasmoids:
+│   │   ├── Modern Clock (com.github.prayag2.modernclock)
+│   │   ├── KDE Control Station (KdeControlStation)
+│   │   ├── Andromeda Launcher (AndromedaLauncher)
+│   │   └── Panel Colorizer (luisbocanegra.panel.colorizer)
+│   ├── plasma/wallpapers/     # Video wallpaper (Smart Video Wallpaper Reborn)
+│   ├── color-schemes/         # Custom color schemes (Sweet, Ant-Dark, etc.)
+│   ├── konsole/               # Konsole profiles & color schemes
+│   ├── plasma-systemmonitor/  # System Monitor layouts
+│   ├── wallpaper-selector/    # Custom wallpaper selector with Qt overlay
+│   └── splash/                # Boot splash themes
+│
+├── systemd/                   # systemd user services
+│   ├── enabled-services.txt   # List of enabled user services
+│   ├── active-services.txt    # Currently active services
+│   ├── timers.txt             # User timers
+│   └── user-overrides/        # Custom service drop-ins
+│
+├── shell/                     # Shell configuration
+│   ├── .bashrc                # Bash config with fastfetch
+│   ├── .bash_profile
+│   └── .bash_logout
+│
+└── metadata/                  # Backup metadata
+    ├── backup-info.txt        # System info, package lists
+    ├── kde-packages.txt       # Installed KDE RPM packages
+    └── flatpak-apps.txt       # Installed Flatpak apps
+```
+
+## 🎨 Current Setup Highlights
+
+| Component | Configuration |
+|-----------|---------------|
+| **Panel** | Top panel with Kickoff, Modern Clock, Panel Colorizer (Sky preset), spacers, System Tray, Digital Clock, Battery |
+| **Desktop** | Folder view with video wallpaper (vagabon-miyamoto-musashi.mp4) |
+| **KWin Effects** | Cube, Magic Lamp, Wobbly Windows, Translucency, Overview, Grid View |
+| **Shortcuts** | Meta+W (Overview), Meta+G (Grid), Meta+D (Desktop), Meta+T (Tiling), Meta+C (Cube), Meta+M (Wallpaper Selector) |
+| **Tiling** | 3-zone layout (25%-50%-25%) on all 4 virtual desktops |
+| **Theme** | Sweet-Mars look-and-feel, Win11-black-dark icons, Breeze GTK |
+| **Color Scheme** | Sweet-Mars (dark, blue accent) |
+| **Lockscreen** | Custom wallpaper (lockscreen-r1999-frame.jpg) |
+
+## 📦 Custom Plasmoids Included
+
+| Plasmoid | Source | Description |
+|----------|--------|-------------|
+| Modern Clock | [prayag2/kde_modernclock](https://github.com/prayag2/kde_modernclock) | Clean date/time display |
+| KDE Control Station | [EliverLara/kde-control-station](https://github.com/EliverLara/kde-control-station) | Quick settings panel |
+| Andromeda Launcher | [EliverLara/AndromedaLauncher](https://github.com/EliverLara/AndromedaLauncher) | Modern application launcher |
+| Panel Colorizer | [luisbocanegra/plasma-panel-colorizer](https://github.com/luisbocanegra/plasma-panel-colorizer) | Dynamic panel theming |
+| Smart Video Wallpaper | [luisbocanegra/smart-video-wallpaper](https://github.com/luisbocanegra/smart-video-wallpaper) | Video wallpaper with day/night cycle |
+
+## 🔧 Usage
 
 ### Backup Current Config
 ```bash
-cd config-fedora-kde
-./backup.sh
-git add -A
-git commit -m "Backup: $(date '+%Y-%m-%d %H:%M')"
-git push
+./backup-kde.sh
 ```
 
-## 📋 Requirements
-
-### Packages (Fedora)
+### Restore Config
 ```bash
-# Core KDE
-sudo dnf install plasma-desktop kwin plasmashell
+# Interactive restore (prompts for confirmation)
+./restore-kde.sh
 
-# Effects & Tiling
-sudo dnf install kwin-effects-cube kwin-effects-wobblywindows kwin-effects-overview
-
-# Plasmoid dependencies
-sudo dnf install plasma-framework kpackage kirigami2 qt6-qtdeclarative
-
-# Video wallpaper
-sudo dnf install gstreamer1-plugins-base gstreamer1-plugins-good gstreamer1-plugins-bad-free
-
-# Icons & Themes
-sudo dnf install breeze-icon-theme
-
-# Tools
-sudo dnf install xsettingsd qt6ct
+# Or restore from specific backup timestamp
+./restore-kde.sh 2026-12-14_15-08-45
 ```
 
-### Plasmoids (Auto-installed by restore)
-- **Panel Colorizer**: `luisbocanegra.panel.colorizer` (from KDE Store or GitHub)
-- **Modern Clock**: `com.github.prayag2.modernclock` (from KDE Store or GitHub)
-
-### Video Wallpaper
-- **Smart Video Wallpaper Reborn**: `luisbocanegra.smart.video.wallpaper.reborn` (from KDE Store)
-
-### Icon Themes
-- **Win11-black / Win11-black-dark**: Included in repo under `.local/share/icons/`
-
-## ⌨️ Key Shortcuts
-
-| Shortcut | Action |
-|----------|--------|
-| `Meta` / `Alt+F1` | Application Launcher (Kickoff) |
-| `Meta+M` | Wallpaper Strip Selector |
-| `Meta+W` | Overview (Present Windows) |
-| `Meta+G` | Grid View |
-| `Meta+T` | Toggle Tiles Editor |
-| `Meta+1`..`Meta+9` | Switch to Task Manager entry 1-9 |
-| `Meta+Arrow Keys` | Quick Tile (Left/Right/Top/Bottom) |
-| `Meta+Shift+Arrow` | Move window to screen |
-| `Meta+Ctrl+Arrow` | Switch Virtual Desktop |
-| `Meta+Ctrl+Shift+Arrow` | Move window to Virtual Desktop |
-| `Meta+PgUp` / `Meta+PgDown` | Maximize / Minimize |
-| `Meta+D` | Peek at Desktop |
-| `Meta+L` | Lock Session |
-| `Meta+Q` | Activity Switcher |
-| `Alt+Tab` / `Meta+Tab` | Window Switcher |
-| `Alt+F4` | Close Window |
-| `Meta+V` | Clipboard at Mouse |
-| `Meta+Alt+P` | Cycle Panels |
-
-## 🎨 Panel Colorizer Presets (35 Total)
-
-Located in `.local/share/plasma/plasmoids/luisbocanegra.panel.colorizer/contents/ui/presets/`:
-
-**Current: `Transparent`** - Semi-transparent panel with blur, 70% opacity
-
-**Other presets:**
-- Black, Black Color Lines, Black Gray Lines
-- Bliss, Bliss Light
-- Blur Widgets, Blur Widgets 2
-- Carbon, ChromeOS
-- Default, Dock, Eclipse
-- Fake Floating, Fusion, Fusion 2, Fusion 3
-- Neon Lights, OG, Orbit
-- Outline, Outline Accent, Outline Colors
-- Pulse, Rounded Widgets, Rounded Widgets Floating
-- Rubik, Skeuomorphic 2, Skeuomorphic White
-- Skittles, Sky, Sleek, Solid, Translucent, White
-
-To switch: Right-click panel → Panel Colorizer → Choose Preset
-
-## 🖥️ Monitor Configuration
-
-Current: **1920x1080 @ 60Hz, Scale 1.0, sRGB, VRR Off, HDR Off**
-
-To adapt for different monitor: Edit `.config/kwinoutputconfig.json` after restore, or use KDE Display Settings.
-
-## 🔧 Troubleshooting
-
-### Panel not showing correctly
+### Commit to Git
 ```bash
-# Restart plasmashell
-kquitapp5 plasmashell && kstart5 plasmashell
+./commit-backup.sh
 ```
 
-### Icons not updating
+### Push to GitHub
 ```bash
-# Refresh icon cache
-gtk-update-icon-cache -f ~/.local/share/icons/Win11-black
-gtk-update-icon-cache -f ~/.local/share/icons/Win11-black-dark
+git remote add origin https://github.com/YOUR_USERNAME/config-fedora-kde.git
+git push -u origin main
 ```
 
-### Video wallpaper not working
-```bash
-# Install gstreamer plugins
-sudo dnf install gstreamer1-plugins-{base,good,bad-free,ugly-free}
+## ⚠️ Restore Notes
 
-# Restart wallpaper service
-systemctl --user restart wallpaper-selector.service
-```
+1. **Log out and back in** after restore for all changes to take effect
+2. **Video wallpaper** requires the source video file at `/run/media/r4mzy/DATA/wallpaper/vagabon-miyamoto-musashi.1920x1080.mp4`
+3. **KDE Connect certificates** are NOT backed up (security) - re-pair devices after restore
+4. **Large theme/icon packages** (look-and-feel, desktoptheme, icons, aurorae, sddm) are excluded from git - reinstall from:
+   - [store.kde.org](https://store.kde.org)
+   - [GitHub releases](https://github.com/EliverLara)
+   - [Plasma Store](https://plasma.kde.org)
 
-### Shortcuts not working
-```bash
-# Reload kglobalaccel
-kquitapp5 kglobalaccel5 && kstart5 kglobalaccel5
-```
+## 📋 Systemd Services Managed
 
-### Plasmoids not showing
-```bash
-# Reinstall plasmoids (if not in ~/.local/share/plasma/plasmoids/)
-kpackagetool6 --type=Plasma/Applet --install ~/.local/share/plasma/plasmoids/luisbocanegra.panel.colorizer
-kpackagetool6 --type=Plasma/Applet --install ~/.local/share/plasma/plasmoids/com.github.prayag2.modernclock
-```
+- `wallpaper-selector.service` - Custom wallpaper selector daemon
+- `plasma-plasmashell.service.d/splash-delay.conf` - Delayed plasmashell start for splash
+- `xdg-desktop-autostart.target.d/wait-plasma.conf` - Wait for Plasma before autostart
 
-## 📁 Repository Structure
+## 🖥️ Tested On
 
-```
-config-fedora-kde/
-├── .config/
-│   ├── plasma-org.kde.plasma.desktop-appletsrc
-│   ├── kwinrc
-│   ├── kwinrulesrc
-│   ├── kdeglobals
-│   ├── plasmashellrc
-│   ├── kglobalshortcutsrc
-│   ├── gtk-3.0/settings.ini
-│   ├── gtk-4.0/settings.ini
-│   ├── qt6ct/qt6ct.conf
-│   ├── xsettingsd/xsettingsd.conf
-│   ├── kwinoutputconfig.json
-│   ├── kdeconnect/config
-│   ├── konsolerc
-│   ├── spectaclerc
-│   ├── dolphinrc
-│   ├── kactivitymanagerdrc
-│   ├── bluedevilglobalrc
-│   ├── powermanagementprofilesrc
-│   ├── autostart/9router.desktop
-│   └── systemd/user/wallpaper-selector.service
-├── .local/
-│   ├── share/
-│   │   ├── plasma/
-│   │   │   ├── plasmoids/
-│   │   │   │   ├── luisbocanegra.panel.colorizer/
-│   │   │   │   └── com.github.prayag2.modernclock/
-│   │   │   └── wallpapers/
-│   │   │       └── luisbocanegra.smart.video.wallpaper.reborn/
-│   │   ├── icons/
-│   │   │   ├── Win11-black/
-│   │   │   └── Win11-black-dark/
-│   │   └── applications/
-│   │       ├── wallpaper-selector.desktop
-│   │       └── net.local.launch.sh.desktop
-│   └── bin/              # (empty - for custom scripts)
-├── backup.sh             # Backup script
-├── restore.sh            # Restore script
-└── README.md             # This file
-```
+- Fedora Linux 41 (KDE Plasma 6.2+)
+- Kernel 6.11+
+- Wayland session
 
-## 📝 Notes
+## 📝 License
 
-- **Wallpaper video file** (`phantom-blade-zero-heart-lake.3840x2160.mp4`) is NOT included - stored at `/run/media/r4mzy/DATA/wallpaper/`. Add your own video wallpaper after restore.
-- **KDE Connect certificates** (`~/.config/kdeconnect/certificate.pem`, `privateKey.pem`) are NOT backed up for security. Re-pair devices after restore.
-- **Bluetooth paired devices** are stored in system-wide `/var/lib/bluetooth/` - not in user config.
-- **WiFi passwords** stored in KWallet - not backed up.
-
-## 🔗 References
-
-- [Panel Colorizer](https://github.com/luisbocanegra/plasma-panel-colorizer)
-- [Modern Clock](https://github.com/prayag2/kde_modernclock)
-- [Smart Video Wallpaper Reborn](https://github.com/luisbocanegra/smart-video-wallpaper-reborn)
-- [Win11 Icon Theme](https://github.com/yeyushengfan258/Win11-icon-theme)
-
----
-
-**Maintainer**: r4mzy-cell  
-**Last Updated**: $(date '+%Y-%m-%d')  
-**Plasma Version**: 6.x  
-**Distro**: Fedora Linux
+Personal configuration backup - themes and plasmoids retain their original licenses (GPLv3, MIT, etc.)
