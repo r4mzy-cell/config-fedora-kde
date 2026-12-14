@@ -1,0 +1,15 @@
+[Daemon]
+Autolock=false
+Timeout=0
+
+[Greeter]
+WallpaperPlugin=org.kde.image
+
+[Greeter][Wallpaper]
+UseDesktopWallpaper=false
+
+[Greeter][Wallpaper][org.kde.image]
+Image=file:///home/r4mzy/Videos/lockscreen-r1999-frame.jpg
+
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file:///home/r4mzy/Videos/lockscreen-r1999-frame.jpg

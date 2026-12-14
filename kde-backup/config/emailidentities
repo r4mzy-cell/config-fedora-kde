@@ -1,0 +1,14 @@
+[General]
+Default Identity=1919307795
+
+[Identity #0]
+Default Domain=192.168.1.11
+Disable Fcc=false
+Disable Spam=false
+Identity=r4mzy
+Image Location=
+Inline Signature=
+Name=r4mzy
+Override Encryption Defaults=false
+Signature Enabled=false
+uoid=1919307795

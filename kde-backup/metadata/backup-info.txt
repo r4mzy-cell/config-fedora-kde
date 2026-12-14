@@ -1,0 +1,64 @@
+# KDE Plasma Backup Metadata
+# Generated: Mon Dec 14 03:09:03 PM WITA 2026
+# Host: 192.168.1.11
+# User: r4mzy
+# Kernel: 7.3.8-300.fc45.x86_64
+# Plasma Version: plasmashell 6.8.4
+# KDE Frameworks: unknown
+# Qt Version: unknown
+# Distro: Fedora Linux 45 (KDE Plasma Desktop Edition)
+
+## Enabled Systemd User Services
+dbus-broker.service
+obex.service
+systemd-tmpfiles-setup.service
+wireplumber.service
+xdg-user-dirs.service
+dbus.socket
+pipewire-pulse.socket
+pipewire.socket
+snapd.session-agent.socket
+grub-boot-success.timer
+systemd-tmpfiles-clean.timer
+
+## Installed Custom Plasmoids
+  AndromedaLauncher
+  com.github.prayag2.modernclock
+  KdeControlStation
+  luisbocanegra.panel.colorizer
+
+## Color Schemes
+  Ant-Dark.colors
+  SweetAmbarBlue.colors
+  Sweet.colors
+  Sweet-Mars.colors
+
+## Icons
+  Ant-Dark
+  candy-icons
+  hicolor
+  Win11-black
+  Win11-black-dark
+
+## Aurorae Themes
+  Ant-Dark
+  Sweet-ambar-blue
+  Sweet-Dark
+  Sweet-Dark-transparent
+  Sweet-Mars
+  Sweet-Mars-transparent
+
+## Look and Feel
+  anime-girl.open-desktop.sivel
+  Ant-Dark
+  com.github.techonerd.morningstretch
+  Lagtrain
+  MatrixKDE
+  Sweet
+  Sweet-Mars
+
+## Desktop Themes
+  Ant-Dark
+  Sweet
+  Sweet-Ambar-Blue
+  Sweet-mars
