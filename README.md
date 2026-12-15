@@ -17,20 +17,26 @@ kde-backup/
 │   ├── plasma-workspace/env/  # Plasma environment scripts
 │   ├── autostart/             # Autostart applications
 │   ├── gtk-3.0/ & gtk-4.0/    # GTK theming (Breeze + Win11 icons)
-│   └── qt6ct/                 # Qt6 configuration
+│   ├── qt6ct/                 # Qt6 configuration
+│   ├── fastfetch/             # Fastfetch config + custom logo (combined-logo.png)
+│   └── plymouth/              # Plymouth boot theme (system-wide)
+│       ├── plymouthd.conf
+│       └── themes/huntShowdown-plymouth/
 │
 ├── local-share/               # ~/.local/share Plasma data
-│   ├── plasma/plasmoids/      # Custom plasmoids:
+│   ├── plasma/plasmoids/      # Custom plasmoids (6):
 │   │   ├── Modern Clock (com.github.prayag2.modernclock)
 │   │   ├── KDE Control Station (KdeControlStation)
 │   │   ├── Andromeda Launcher (AndromedaLauncher)
-│   │   └── Panel Colorizer (luisbocanegra.panel.colorizer)
+│   │   ├── Panel Colorizer (luisbocanegra.panel.colorizer)
+│   │   ├── Command Output (com.github.zren.commandoutput)
+│   │   └── Audio Visualizer (luisbocanegra.audio.visualizer)
 │   ├── plasma/wallpapers/     # Video wallpaper (Smart Video Wallpaper Reborn)
 │   ├── color-schemes/         # Custom color schemes (Sweet, Ant-Dark, etc.)
 │   ├── konsole/               # Konsole profiles & color schemes
 │   ├── plasma-systemmonitor/  # System Monitor layouts
 │   ├── wallpaper-selector/    # Custom wallpaper selector with Qt overlay
-│   └── splash/                # Boot splash themes
+│   └── splash/                # Splash themes (fork-fastfetch-splash)
 │
 ├── systemd/                   # systemd user services
 │   ├── enabled-services.txt   # List of enabled user services
@@ -53,14 +59,17 @@ kde-backup/
 
 | Component | Configuration |
 |-----------|---------------|
-| **Panel** | Top panel with Kickoff, Modern Clock, Panel Colorizer (Sky preset), spacers, System Tray, Digital Clock, Battery |
-| **Desktop** | Folder view with video wallpaper (vagabon-miyamoto-musashi.mp4) |
+| **Panels** | **Top (Primary)**: Kickoff, Panel Colorizer (Transparent), Spacers, Digital Clock, Battery, System Tray<br>**Bottom (Dock)**: Panel Colorizer, Icons-Only Task Manager (5 launchers) |
+| **Desktop** | Folder view with video wallpaper (vagabon-miyamoto-musashi.mp4 + silver-dragon.mp4) |
 | **KWin Effects** | Cube, Magic Lamp, Wobbly Windows, Translucency, Overview, Grid View |
 | **Shortcuts** | Meta+W (Overview), Meta+G (Grid), Meta+D (Desktop), Meta+T (Tiling), Meta+C (Cube), Meta+M (Wallpaper Selector) |
 | **Tiling** | 3-zone layout (25%-50%-25%) on all 4 virtual desktops |
 | **Theme** | Sweet-Mars look-and-feel, Win11-black-dark icons, Breeze GTK |
 | **Color Scheme** | Sweet-Mars (dark, blue accent) |
 | **Lockscreen** | Custom wallpaper (lockscreen-r1999-frame.jpg) |
+| **Splash Screen** | fork-fastfetch-splash (DeadIndian fork) |
+| **Boot Screen** | Plymouth: huntShowdown-plymouth (173 frames) |
+| **Fastfetch** | Custom logo (combined-logo.png), kitty protocol, 28-char width |
 
 ## 📦 Custom Plasmoids Included
 
@@ -70,6 +79,8 @@ kde-backup/
 | KDE Control Station | [EliverLara/kde-control-station](https://github.com/EliverLara/kde-control-station) | Quick settings panel |
 | Andromeda Launcher | [EliverLara/AndromedaLauncher](https://github.com/EliverLara/AndromedaLauncher) | Modern application launcher |
 | Panel Colorizer | [luisbocanegra/plasma-panel-colorizer](https://github.com/luisbocanegra/plasma-panel-colorizer) | Dynamic panel theming |
+| Command Output | [zren/plasma-commandoutput](https://github.com/zren/plasma-commandoutput) | Run commands, show output on panel |
+| Audio Visualizer | [luisbocanegra/audio-visualizer](https://github.com/luisbocanegra/audio-visualizer) | Audio spectrum/visualizer widget |
 | Smart Video Wallpaper | [luisbocanegra/smart-video-wallpaper](https://github.com/luisbocanegra/smart-video-wallpaper) | Video wallpaper with day/night cycle |
 
 ## 🔧 Usage
@@ -133,6 +144,9 @@ sudo dnf install breeze-gtk breeze-icon-theme
 
 # Font (used in config)
 sudo dnf install google-noto-sans-fonts
+
+# Plymouth boot theme
+sudo dnf install plymouth
 ```
 
 ### Custom Plasmoids (Install via Plasma Store or manually)
@@ -163,9 +177,10 @@ sudo dnf install google-noto-sans-fonts
 
 ### Systemd User Services (Auto-restored)
 The backup includes custom service overrides in `systemd/user-overrides/`:
-- `wallpaper-selector.service` - Custom wallpaper daemon
-- `plasma-plasmashell.service.d/splash-delay.conf` - Splash screen delay
-- `xdg-desktop-autostart.target.d/wait-plasma.conf` - Wait for Plasma ready
+- `user/wallpaper-selector.service` - Custom wallpaper daemon
+- `user/plasma-plasmashell.service.d/splash-delay.conf` - Splash screen delay
+- `user/xdg-desktop-autostart.target.d/wait-plasma.conf` - Wait for Plasma ready
+- `user/app-.service.d/wait-plasmashell.conf` - Wait for plasmashell before app autostart
 
 These will be restored automatically by `./restore-kde.sh`.
 
@@ -173,26 +188,48 @@ These will be restored automatically by `./restore-kde.sh`.
 ```bash
 # Required at this exact path (update plasma-org.kde.plasma.desktop-appletsrc if different):
 mkdir -p /run/media/r4mzy/DATA/wallpaper/
-# Place: vagabon-miyamoto-musashi.1920x1080.mp4
+# Place: vagabon-miyamoto-musashi.1920x1080.mp4 (and optionally silver-dragon.3840x2160.mp4)
+```
+
+### Plymouth Boot Theme (System-wide, Manual Restore)
+```bash
+# After restore, run with sudo:
+sudo cp -r kde-backup/config/plymouth/themes/huntShowdown-plymouth /usr/share/plymouth/themes/
+sudo cp kde-backup/config/plymouth/plymouthd.conf /etc/plymouth/plymouthd.conf
+sudo plymouth-set-default-theme -R huntShowdown-plymouth
+sudo dracut -f  # regenerate initramfs
 ```
 
 ### Verification Checklist After Restore
-- [ ] All 4 custom plasmoids appear in "Add Widgets"
-- [ ] Panel layout matches (Kickoff → Clock → Colorizer → Spacers → Tray → Clock → Battery)
+- [ ] All 6 custom plasmoids appear in "Add Widgets"
+- [ ] Panel 1 (Top): Kickoff → Colorizer → Spacers → Clock → Battery → Tray
+- [ ] Panel 2 (Bottom): Colorizer → Icons-Only Task Manager (5 launchers)
 - [ ] KWin effects enabled: Cube, Magic Lamp, Wobbly, Translucency, Overview, Grid
 - [ ] Tiling works: Meta+T opens editor, 3-zone layout on all 4 desktops
 - [ ] Shortcuts work: Meta+W, Meta+G, Meta+D, Meta+M, Meta+C
-- [ ] Video wallpaper plays on desktop
-- [ ] Lockscreen shows custom wallpaper
+- [ ] Video wallpaper plays on desktop (1920x1080 & 3840x2160 variants)
+- [ ] Lockscreen shows custom wallpaper (lockscreen-r1999-frame.jpg)
+- [ ] Splash screen: fork-fastfetch-splash selected in System Settings
+- [ ] Boot screen: Plymouth huntShowdown-plymouth animated
 - [ ] GTK apps use Breeze theme + Win11 icons
-- [ ] Konsole uses saved profile
-- [ ] Systemd services: `systemctl --user status wallpaper-selector`
+- [ ] Konsole shows fastfetch on startup
+- [ ] Fastfetch shows custom logo (combined-logo.png)
+- [ ] Systemd: `systemctl --user status wallpaper-selector`
 
 ## 📋 Systemd Services Managed
 
-- `wallpaper-selector.service` - Custom wallpaper selector daemon
-- `plasma-plasmashell.service.d/splash-delay.conf` - Delayed plasmashell start for splash
-- `xdg-desktop-autostart.target.d/wait-plasma.conf` - Wait for Plasma before autostart
+- `user/wallpaper-selector.service` - Custom wallpaper selector daemon
+- `user/plasma-plasmashell.service.d/splash-delay.conf` - Delayed plasmashell start for splash
+- `user/xdg-desktop-autostart.target.d/wait-plasma.conf` - Wait for Plasma before autostart
+- `user/app-.service.d/wait-plasmashell.conf` - Wait for plasmashell before app autostart
+
+## 🖥️ Three Screen Layers
+
+| Layer | Type | Config | Restore |
+|-------|------|--------|---------|
+| **Lock Screen** | KDE Plasma (user) | `~/.config/kscreenlockerrc` + `~/Videos/lockscreen-r1999-frame.jpg` | Auto via `./restore-kde.sh` |
+| **Splash Screen** | KDE Plasma (login) | `~/.local/share/plasma/splash/fork-fastfetch-splash/` | Auto via `./restore-kde.sh` |
+| **Boot Screen** | Plymouth (system) | `/etc/plymouth/plymouthd.conf` + `/usr/share/plymouth/themes/huntShowdown-plymouth/` | **Manual (sudo required)** |
 
 ## 🖥️ Tested On
 
