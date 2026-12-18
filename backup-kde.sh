@@ -7,7 +7,7 @@
 set -euo pipefail
 
 # Configuration
-REPO_DIR="/run/media/r4mzy/DATA/opencode-linux-project/config-fedora"
+REPO_DIR="/run/media/r4mzy/linux/opencode-linux-project/config-fedora"
 BACKUP_DIR="$REPO_DIR/kde-backup"
 TIMESTAMP=$(date +"%Y-%m-%d_%H-%M-%S")
 LOG_FILE="$BACKUP_DIR/logs/backup-$TIMESTAMP.log"
@@ -136,6 +136,12 @@ backup_kde_config() {
         cp -r "/usr/share/plymouth/themes/$plymouth_theme" "$dst/plymouth/themes/" && info "  Copied: plymouth theme ($plymouth_theme)"
         # Also save plymouthd.conf
         cp /etc/plymouth/plymouthd.conf "$dst/plymouth/plymouthd.conf" 2>/dev/null && info "  Copied: plymouthd.conf"
+    fi
+
+    # Lockscreen wallpaper (copy to persistent location and update config)
+    if [[ -f "$HOME/Videos/lockscreen-r1999-frame.jpg" ]]; then
+        mkdir -p "/run/media/r4mzy/linux/wallpaper-lockscreen"
+        cp "$HOME/Videos/lockscreen-r1999-frame.jpg" "/run/media/r4mzy/linux/wallpaper-lockscreen/" && info "  Copied: lockscreen wallpaper to persistent location"
     fi
 
     log "KDE config backup complete"

@@ -60,7 +60,7 @@ kde-backup/
 | Component | Configuration |
 |-----------|---------------|
 | **Panels** | **Top (Primary)**: Kickoff, Panel Colorizer (Transparent), Spacers, Digital Clock, Battery, System Tray<br>**Bottom (Dock)**: Panel Colorizer, Icons-Only Task Manager (5 launchers) |
-| **Desktop** | Folder view with video wallpaper (vagabon-miyamoto-musashi.mp4 + silver-dragon.mp4) |
+| **Desktop** | Folder view with video wallpaper (silver-dragon.3840x2160.mp4, multiple videos in /run/media/r4mzy/linux/wallpaper/) |
 | **KWin Effects** | Cube, Magic Lamp, Wobbly Windows, Translucency, Overview, Grid View |
 | **Shortcuts** | Meta+W (Overview), Meta+G (Grid), Meta+D (Desktop), Meta+T (Tiling), Meta+C (Cube), Meta+M (Wallpaper Selector) |
 | **Tiling** | 3-zone layout (25%-50%-25%) on all 4 virtual desktops |
@@ -113,9 +113,10 @@ git push -u origin main
 ## ⚠️ Restore Notes
 
 1. **Log out and back in** after restore for all changes to take effect
-2. **Video wallpaper** requires the source video file at `/run/media/r4mzy/DATA/wallpaper/vagabon-miyamoto-musashi.1920x1080.mp4`
-3. **KDE Connect certificates** are NOT backed up (security) - re-pair devices after restore
-4. **Large theme/icon packages** (look-and-feel, desktoptheme, icons, aurorae, sddm) are excluded from git - reinstall from:
+2. **Video wallpapers** are already backed up to `/run/media/r4mzy/linux/wallpaper/` (survives DATA partition wipe) - config references `silver-dragon.3840x2160.mp4`
+3. **Lockscreen wallpaper** is backed up to `/run/media/r4mzy/linux/wallpaper-lockscreen/lockscreen-r1999-frame.jpg` - config updated to point there
+4. **KDE Connect certificates** are NOT backed up (security) - re-pair devices after restore
+5. **Large theme/icon packages** (look-and-feel, desktoptheme, icons, aurorae, sddm) are excluded from git - reinstall from:
    - [store.kde.org](https://store.kde.org)
    - [GitHub releases](https://github.com/EliverLara)
    - [Plasma Store](https://plasma.kde.org)
@@ -184,11 +185,15 @@ The backup includes custom service overrides in `systemd/user-overrides/`:
 
 These will be restored automatically by `./restore-kde.sh`.
 
-### Video Wallpaper File
+### Video Wallpaper Files
 ```bash
-# Required at this exact path (update plasma-org.kde.plasma.desktop-appletsrc if different):
-mkdir -p /run/media/r4mzy/DATA/wallpaper/
-# Place: vagabon-miyamoto-musashi.1920x1080.mp4 (and optionally silver-dragon.3840x2160.mp4)
+# All video wallpapers are already backed up to /run/media/r4mzy/linux/wallpaper/
+# No manual copy needed - they survive the DATA partition wipe
+ls /run/media/r4mzy/linux/wallpaper/
+# Contains: silver-dragon.3840x2160.mp4, vagabon-miyamoto-musashi.1920x1080.mp4, and 14 others
+
+# Current config uses: silver-dragon.3840x2160.mp4
+# To change, edit ~/.config/plasma-org.kde.plasma.desktop-appletsrc or use Wallpaper Selector
 ```
 
 ### Plymouth Boot Theme (System-wide, Manual Restore)
@@ -227,7 +232,7 @@ sudo dracut -f  # regenerate initramfs
 
 | Layer | Type | Config | Restore |
 |-------|------|--------|---------|
-| **Lock Screen** | KDE Plasma (user) | `~/.config/kscreenlockerrc` + `~/Videos/lockscreen-r1999-frame.jpg` | Auto via `./restore-kde.sh` |
+| **Lock Screen** | KDE Plasma (user) | `~/.config/kscreenlockerrc` + `/run/media/r4mzy/linux/wallpaper-lockscreen/lockscreen-r1999-frame.jpg` | Auto via `./restore-kde.sh` |
 | **Splash Screen** | KDE Plasma (login) | `~/.local/share/plasma/splash/fork-fastfetch-splash/` | Auto via `./restore-kde.sh` |
 | **Boot Screen** | Plymouth (system) | `/etc/plymouth/plymouthd.conf` + `/usr/share/plymouth/themes/huntShowdown-plymouth/` | **Manual (sudo required)** |
 
