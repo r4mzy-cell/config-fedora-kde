@@ -205,6 +205,94 @@ sudo plymouth-set-default-theme -R huntShowdown-plymouth
 sudo dracut -f  # regenerate initramfs
 ```
 
+## 🚀 Complete Post-Reinstall Restore Procedure
+
+Follow these steps in order after a fresh Fedora KDE install:
+
+### 1. Mount Persistent Partition
+```bash
+# The linux partition (nvme0n1p9) should auto-mount at /run/media/r4mzy/linux/
+# Verify backup exists:
+ls /run/media/r4mzy/linux/opencode-linux-project/config-fedora/kde-backup/
+```
+
+### 2. Install Required Packages
+```bash
+# Core Plasma + dependencies
+sudo dnf install plasma-workspace plasma-desktop kde-gtk-config \
+  plasma-nm powerdevil kscreen kwin wayland \
+  konsole dolphin kate gwenview okular spectacle \
+  kde-cli-tools systemsettings kinfocenter
+
+# Video wallpaper
+sudo dnf install mpv ffmpeg
+
+# Qt6 config
+sudo dnf install qt6ct
+
+# GTK theming
+sudo dnf install breeze-gtk breeze-icon-theme
+
+# Font
+sudo dnf install google-noto-sans-fonts
+
+# Plymouth
+sudo dnf install plymouth
+```
+
+### 3. Install Custom Plasmoids (6 total)
+| Plasmoid | Install Method |
+|----------|----------------|
+| **Modern Clock** | Plasma Store → "Modern Clock" atau `kpackagetool6 -t Plasma/Applet --install com.github.prayag2.modernclock` |
+| **KDE Control Station** | Plasma Store → "KDE Control Station" atau GitHub: `EliverLara/kde-control-station` |
+| **Andromeda Launcher** | Plasma Store → "Andromeda Launcher" atau GitHub: `EliverLara/AndromedaLauncher` |
+| **Panel Colorizer** | Plasma Store → "Panel Colorizer" atau GitHub: `luisbocanegra/plasma-panel-colorizer` |
+| **Command Output** | Plasma Store → "Command Output" atau GitHub: `zren/plasma-commandoutput` |
+| **Audio Visualizer** | Plasma Store → "Audio Visualizer" atau GitHub: `luisbocanegra/audio-visualizer` |
+| **Smart Video Wallpaper** | GitHub: `luisbocanegra/smart-video-wallpaper` (belum di Plasma Store) |
+
+### 4. Install Themes & Icons (Manual)
+```bash
+# Sweet-Mars Look & Feel
+# Download: https://github.com/EliverLara/Sweet-KDE
+# Extract to ~/.local/share/plasma/look-and-feel/
+
+# Win11-black-dark Icons
+# Download: https://github.com/vinceliuice/Win11-icon-theme
+# Run: ./install.sh -t dark
+
+# Aurorae Themes (Sweet, Sweet-Mars)
+# Download from store.kde.org → "Aurorae Themes"
+```
+
+### 5. Run Restore Script
+```bash
+cd /run/media/r4mzy/linux/opencode-linux-project/config-fedora
+./restore-kde.sh
+# Confirm overwrite when prompted
+# Confirm post-restore actions (restart plasmashell, reload KWin, update caches)
+```
+
+### 6. Logout / Reboot
+```bash
+# Required for all changes to take effect
+reboot
+```
+
+### 7. Restore Plymouth Boot Theme (sudo required)
+```bash
+sudo cp -r kde-backup/config/plymouth/themes/huntShowdown-plymouth /usr/share/plymouth/themes/
+sudo cp kde-backup/config/plymouth/plymouthd.conf /etc/plymouth/plymouthd.conf
+sudo plymouth-set-default-theme -R huntShowdown-plymouth
+sudo dracut -f  # regenerate initramfs
+```
+
+### 8. Re-pair KDE Connect Devices
+- Certificates are NOT backed up (security)
+- Open KDE Connect on phone/desktop and pair again
+
+---
+
 ### Verification Checklist After Restore
 - [ ] All 6 custom plasmoids appear in "Add Widgets"
 - [ ] Panel 1 (Top): Kickoff → Colorizer → Spacers → Clock → Battery → Tray
