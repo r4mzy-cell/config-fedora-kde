@@ -149,7 +149,7 @@ git push origin master
 
 ## Video Wallpaper
 # -----------------
-# Source: /run/media/r4mzy/DATA/wallpaper/vagabon-miyamoto-musashi.1920x1080.mp4
+# Source: /run/media/r4mzy/linux/wallpaper/vagabon-miyamoto-musashi.1920x1080.mp4
 # Plugin: luisbocanegra.smart.video.wallpaper.reborn
 
 ## Three Screen Layers (Lock / Splash / Boot)
@@ -199,7 +199,7 @@ git push origin master
 #    - Aurorae Themes (Sweet, Sweet-Mars) → ~/.local/share/aurorae/themes/
 
 # 4. Video wallpaper file:
-#    mkdir -p /run/media/r4mzy/DATA/wallpaper/
+#    mkdir -p /run/media/r4mzy/linux/wallpaper/
 #    # Place vagabon-miyamoto-musashi.1920x1080.mp4 there
 
 # 5. Plymouth boot theme (system-wide, run AFTER restore with sudo):

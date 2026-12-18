@@ -7,7 +7,7 @@
 set -euo pipefail
 
 # Configuration
-REPO_DIR="/run/media/r4mzy/DATA/opencode-linux-project/config-fedora"
+REPO_DIR="/run/media/r4mzy/linux/opencode-linux-project/config-fedora"
 BACKUP_DIR="$REPO_DIR/kde-backup"
 LOG_FILE="$BACKUP_DIR/logs/restore-$(date +"%Y-%m-%d_%H-%M-%S").log"
 

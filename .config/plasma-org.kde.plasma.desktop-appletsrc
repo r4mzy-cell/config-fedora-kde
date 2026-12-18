@@ -49,11 +49,11 @@ sortMode=-1
 [Containments][1][Wallpaper][luisbocanegra.smart.video.wallpaper.reborn][General]
 ChangeWallpaperMode=0
 DayNightCycleMode=0
-LastVideo=file:///run/media/r4mzy/DATA/wallpaper/phantom-blade-zero-heart-lake.3840x2160.mp4
+LastVideo=file:///run/media/r4mzy/linux/wallpaper/phantom-blade-zero-heart-lake.3840x2160.mp4
 LastVideoPosition=0
 RandomMode=false
 ResumeLastVideo=false
-VideoUrls=[{"filename":"file:///run/media/r4mzy/DATA/wallpaper/phantom-blade-zero-heart-lake.3840x2160.mp4","enabled":true,"duration":0,"customDuration":0,"playbackRate":0,"alternativePlaybackRate":0,"loop":false,"dayNightPhase":4}]
+VideoUrls=[{"filename":"file:///run/media/r4mzy/linux/wallpaper/phantom-blade-zero-heart-lake.3840x2160.mp4","enabled":true,"duration":0,"customDuration":0,"playbackRate":0,"alternativePlaybackRate":0,"loop":false,"dayNightPhase":4}]
 
 [Containments][2]
 activityId=

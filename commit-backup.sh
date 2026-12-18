@@ -5,7 +5,7 @@
 
 set -euo pipefail
 
-REPO_DIR="/run/media/r4mzy/DATA/opencode-linux-project/config-fedora"
+REPO_DIR="/run/media/r4mzy/linux/opencode-linux-project/config-fedora"
 BACKUP_DIR="$REPO_DIR/kde-backup"
 
 # Colors
