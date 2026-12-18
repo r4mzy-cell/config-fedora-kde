@@ -333,9 +333,12 @@ post_restore() {
     fi
 
     # Reload KWin
-    if command -v kwin_x11 >/dev/null 2>&1 || command -v kwin_wayland >/dev/null 2>&1; then
-        kwin_x11 --replace &>/dev/null & || kwin_wayland --replace &>/dev/null &
-        info "  Triggered KWin reload"
+    if command -v kwin_x11 >/dev/null 2>&1; then
+        kwin_x11 --replace &>/dev/null &
+        info "  Triggered KWin reload (X11)"
+    elif command -v kwin_wayland >/dev/null 2>&1; then
+        kwin_wayland --replace &>/dev/null &
+        info "  Triggered KWin reload (Wayland)"
     fi
 
     # Update font cache
