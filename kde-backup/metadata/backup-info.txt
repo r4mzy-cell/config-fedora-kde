@@ -1,5 +1,5 @@
 # KDE Plasma Backup Metadata
-# Generated: Mon Dec 14 09:58:29 PM WITA 2026
+# Generated: Fri Dec 18 05:10:31 PM WITA 2026
 # Host: 192.168.1.11
 # User: r4mzy
 # Kernel: 7.3.8-300.fc45.x86_64
@@ -40,6 +40,7 @@ systemd-tmpfiles-clean.timer
   candy-icons
   distrobox
   hicolor
+  icon-theme.cache
   Win11-black
   Win11-black-dark
 

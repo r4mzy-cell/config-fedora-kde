@@ -9,7 +9,7 @@ WallpaperPlugin=org.kde.image
 UseDesktopWallpaper=false
 
 [Greeter][Wallpaper][org.kde.image]
-Image=file:///home/r4mzy/Videos/lockscreen-r1999-frame.jpg
+Image=file:///run/media/r4mzy/linux/wallpaper-lockscreen/lockscreen-r1999-frame.jpg
 
 [Greeter][Wallpaper][org.kde.image][General]
-Image=file:///home/r4mzy/Videos/lockscreen-r1999-frame.jpg
+Image=file:///run/media/r4mzy/linux/wallpaper-lockscreen/lockscreen-r1999-frame.jpg
