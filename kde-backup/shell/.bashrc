@@ -50,3 +50,4 @@ kali-stop() {
 
 # DeskDive
 export PATH="/run/media/r4mzy/DATA/linux-programs/deskdive/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"

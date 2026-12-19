@@ -129,13 +129,17 @@ backup_kde_config() {
         cp -r "$src/fastfetch" "$dst/" && info "  Copied: fastfetch/"
     fi
 
-    # Plymouth theme (system-wide boot splash)
+    # Plymouth theme config ONLY (theme files backed up by backup-power-config.sh to ext4 partition)
     local plymouth_theme=$(grep '^Theme=' /etc/plymouth/plymouthd.conf 2>/dev/null | cut -d'=' -f2)
     if [[ -n "$plymouth_theme" && -d "/usr/share/plymouth/themes/$plymouth_theme" ]]; then
-        mkdir -p "$dst/plymouth/themes"
-        cp -r "/usr/share/plymouth/themes/$plymouth_theme" "$dst/plymouth/themes/" && info "  Copied: plymouth theme ($plymouth_theme)"
+        mkdir -p "$dst/plymouth/themes/$plymouth_theme"
+        # Copy ONLY config files (.plymouth, .script), exclude .git and binary frames
+        for f in "/usr/share/plymouth/themes/$plymouth_theme"/*.plymouth "/usr/share/plymouth/themes/$plymouth_theme"/*.script; do
+            [[ -f "$f" ]] && cp "$f" "$dst/plymouth/themes/$plymouth_theme/" && info "  Copied: $(basename "$f")"
+        done
         # Also save plymouthd.conf
         cp /etc/plymouth/plymouthd.conf "$dst/plymouth/plymouthd.conf" 2>/dev/null && info "  Copied: plymouthd.conf"
+        info "  ℹ️  Theme frames (456MB) backed up to ext4 partition by backup-power-config.sh"
     fi
 
     # Lockscreen wallpaper (copy to persistent location and update config)

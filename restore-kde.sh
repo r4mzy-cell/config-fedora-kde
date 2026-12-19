@@ -170,12 +170,12 @@ restore_kde_config() {
         cp -r "$src/fastfetch" "$dst/" && info "  Restored: fastfetch/"
     fi
 
-    # Plymouth theme (system-wide - requires sudo)
+    # Plymouth theme config (theme files restored by restore-power-config.sh from ext4 partition)
     if [[ -d "$src/plymouth/themes" ]]; then
-        info "  Plymouth theme found in backup (requires sudo to restore to /usr/share/plymouth/themes/)"
-        info "  Run: sudo cp -r $src/plymouth/themes/* /usr/share/plymouth/themes/"
-        info "  And: sudo cp $src/plymouth/plymouthd.conf /etc/plymouth/plymouthd.conf"
-        info "  Then: sudo plymouth-set-default-theme -R <theme-name>"
+        # Restore only plymouthd.conf (theme files handled by system-level restore)
+        cp "$src/plymouth/plymouthd.conf" "$HOME/.config/plymouth/plymouthd.conf" 2>/dev/null
+        info "  Restored: plymouthd.conf (to ~/.config/plymouth/)"
+        info "  ℹ️  Full theme restore: sudo /run/media/r4mzy/linux/my-config-backup/power/restore-power-config.sh"
     fi
 
     log "KDE config restore complete"

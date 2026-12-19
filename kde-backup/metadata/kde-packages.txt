@@ -17,7 +17,7 @@ dolphin-plugins-26.12.0-1.fc45.x86_64
 f45-backgrounds-kde-45.0.4-1.fc45.noarch
 fedora-release-identity-kde-desktop-45-14.noarch
 fedora-release-kde-desktop-45-14.noarch
-gstreamer1-plugins-good-qt6-1.28.9-2.fc45.x86_64
+gstreamer1-plugins-good-qt6-1.28.10-2.fc45.x86_64
 gwenview-26.12.0-1.fc45.x86_64
 gwenview-libs-26.12.0-1.fc45.x86_64
 kaccounts-integration-qt6-26.12.0-1.fc45.x86_64
@@ -105,9 +105,9 @@ konsole-part-26.12.0-1.fc45.x86_64
 kquickimageeditor-qt6-0.7.0-3.fc45.x86_64
 ktextaddons-qt6-2.2.0-1.fc45.x86_64
 kwayland-6.8.4-2.fc45.x86_64
-kwin-6.8.4-2.fc45.x86_64
-kwin-common-6.8.4-2.fc45.x86_64
-kwin-libs-6.8.4-2.fc45.x86_64
+kwin-6.8.4-3.fc45.x86_64
+kwin-common-6.8.4-3.fc45.x86_64
+kwin-libs-6.8.4-3.fc45.x86_64
 libaccounts-qt6-1.17-5.fc45.x86_64
 libblockdev-3.6.0-1.fc45.x86_64
 libblockdev-btrfs-3.6.0-1.fc45.x86_64

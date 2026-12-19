@@ -85,12 +85,18 @@ kde-backup/
 
 ## 🔧 Usage
 
-### Backup Current Config
+### Backup Current Config (KDE User Config)
 ```bash
 ./backup-kde.sh
 ```
 
-### Restore Config
+### Backup System Power Config (NEW - System Level)
+```bash
+./backup-power-config.sh
+```
+Backs up GRUB params, thermald, tuned, modprobe.d, Plymouth theme, and creates disable-turbo systemd service to `/run/media/r4mzy/linux/my-config-backup/power/` (ext4 partition, nvme0n1p9)
+
+### Restore Config (KDE User Config)
 ```bash
 # Interactive restore (prompts for confirmation)
 ./restore-kde.sh
@@ -98,6 +104,13 @@ kde-backup/
 # Or restore from specific backup timestamp
 ./restore-kde.sh 2026-12-14_15-08-45
 ```
+
+### Restore System Power Config (NEW - System Level, requires sudo)
+```bash
+# After fresh Fedora install (linux partition nvme0n1p9 auto-mounts at /run/media/r4mzy/linux/)
+sudo /run/media/r4mzy/linux/my-config-backup/power/restore-power-config.sh
+```
+Restores GRUB, thermald, tuned, modprobe.d, Plymouth theme, and installs disable-turbo service in one command.
 
 ### Commit to Git
 ```bash
@@ -196,18 +209,42 @@ ls /run/media/r4mzy/linux/wallpaper/
 # To change, edit ~/.config/plasma-org.kde.plasma.desktop-appletsrc or use Wallpaper Selector
 ```
 
-### Plymouth Boot Theme (System-wide, Manual Restore)
+### Plymouth Boot Theme (System-wide, Auto-Restored via Power Config)
+**Theme files (456 MB)** are backed up to **shared ext4 partition** (`/run/media/r4mzy/linux/my-config-backup/plymouth/`), NOT in git.
+
+**Config only** (`plymouthd.conf`) is in git at `kde-backup/config/plymouth/plymouthd.conf`.
+
+The `restore-power-config.sh` now handles Plymouth automatically:
 ```bash
-# After restore, run with sudo:
-sudo cp -r kde-backup/config/plymouth/themes/huntShowdown-plymouth /usr/share/plymouth/themes/
-sudo cp kde-backup/config/plymouth/plymouthd.conf /etc/plymouth/plymouthd.conf
+# Included in: sudo /run/media/r4mzy/linux/my-config-backup/power/restore-power-config.sh
+# 1. Checks if theme exists in /usr/share/plymouth/themes/huntShowdown-plymouth
+# 2. If not, restores from ext4 backup (/run/media/r4mzy/linux/my-config-backup/plymouth/)
+# 3. If backup missing, shows manual download instructions
+# 4. Applies plymouthd.conf and regenerates initramfs
+```
+
+**Manual fallback** (if backup unavailable):
+```bash
+cd /tmp && git clone https://github.com/adi1090x/huntShowdown-plymouth.git
+sudo cp -r huntShowdown-plymouth /usr/share/plymouth/themes/
 sudo plymouth-set-default-theme -R huntShowdown-plymouth
-sudo dracut -f  # regenerate initramfs
+sudo dracut -f
 ```
 
 ## 🚀 Complete Post-Reinstall Restore Procedure
 
 Follow these steps in order after a fresh Fedora KDE install:
+
+### 0. Restore System Power Config (FIRST - before KDE)
+```bash
+# linux partition (nvme0n1p9) usually auto-mounts at /run/media/r4mzy/linux/
+# Verify backup exists:
+ls /run/media/r4mzy/linux/my-config-backup/power/
+
+# Restore power management (GRUB, thermald, tuned, no_turbo, Plymouth)
+sudo /run/media/r4mzy/linux/my-config-backup/power/restore-power-config.sh
+# → Follow prompts, then REBOOT when asked
+```
 
 ### 1. Mount Persistent Partition
 ```bash
@@ -333,3 +370,8 @@ sudo dracut -f  # regenerate initramfs
 ## 📝 License
 
 Personal configuration backup - themes and plasmoids retain their original licenses (GPLv3, MIT, etc.)
+
+## 📚 Related Documents
+
+- **[ANALISIS-KONFIGURASI-LENGKAP.md](ANALISIS-KONFIGURASI-LENGKAP.md)** — Comprehensive analysis of all configs (KDE + system power + missing configs)
+- **Power Config Scripts** — `backup-power-config.sh` / `restore-power-config.sh` (system-level, stored on shared NTFS DATA partition)

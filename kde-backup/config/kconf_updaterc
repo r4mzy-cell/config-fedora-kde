@@ -41,7 +41,7 @@ done=remove_deprecated_gtk4_option_v2
 mtime=1796305842
 
 [kwin.upd]
-ctime=1797079675
+ctime=1797642218
 done=remove_deprecated_gtk4_option_v2,kwin-6.0-reset-active-mouse-screen,kwin-6.0-delete-desktop-switching-shortcuts,kwin-6.0-remove-breeze-tabbox-default,kwin-6.1-remove-gridview-expose-shortcuts,kwin-6.5-showpaint-changes
 mtime=1796110987
 

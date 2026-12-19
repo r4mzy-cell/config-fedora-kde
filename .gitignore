@@ -30,3 +30,10 @@ kde-backup/config/*/cache/
 
 # Video wallpaper source files (large)
 kde-backup/local-share/plasma/wallpapers/luisbocanegra.smart.video.wallpaper.reborn/
+
+# Plymouth theme binary frames (456MB) - backed up to ext4 partition by backup-power-config.sh
+kde-backup/config/plymouth/themes/huntShowdown-plymouth/
+
+# Additional plasmoids (install from Plasma Store/GitHub)
+kde-backup/local-share/plasma/plasmoids/com.jaxparrow07.macoswidgets.*/
+kde-backup/local-share/plasma/plasmoids/org.glasstiles.*/

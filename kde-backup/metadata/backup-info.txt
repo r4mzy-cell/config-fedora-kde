@@ -1,5 +1,5 @@
 # KDE Plasma Backup Metadata
-# Generated: Fri Dec 18 09:31:23 PM WITA 2026
+# Generated: Sat Dec 19 10:09:46 AM WITA 2026
 # Host: 192.168.1.11
 # User: r4mzy
 # Kernel: 7.3.8-300.fc45.x86_64
@@ -25,9 +25,25 @@ systemd-tmpfiles-clean.timer
   AndromedaLauncher
   com.github.prayag2.modernclock
   com.github.zren.commandoutput
+  com.jaxparrow07.macoswidgets.calendar
+  com.jaxparrow07.macoswidgets.clock-analog
+  com.jaxparrow07.macoswidgets.clock-analog-2
+  com.jaxparrow07.macoswidgets.clock-analog-3
+  com.jaxparrow07.macoswidgets.clock-square
+  com.jaxparrow07.macoswidgets.music
+  com.jaxparrow07.macoswidgets.timer
+  com.jaxparrow07.macoswidgets.weather
   KdeControlStation
   luisbocanegra.audio.visualizer
   luisbocanegra.panel.colorizer
+  org.glasstiles.calendar
+  org.glasstiles.clock
+  org.glasstiles.context
+  org.glasstiles.player
+  org.glasstiles.system
+  org.glasstiles.temperature
+  org.glasstiles.trash
+  org.glasstiles.weatherclock
 
 ## Color Schemes
   Ant-Dark.colors

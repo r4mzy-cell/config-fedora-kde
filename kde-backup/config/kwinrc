@@ -87,8 +87,8 @@ padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Tiling][f0f86088-7c76-44bc-a429-ce28fa4626df][ce058e9d-7e61-4273-b552-e7b27e763ebe]
-padding=4
-tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+padding=0
+tiles={"layoutDirection":"vertical","tiles":[{"height":0.5,"layoutDirection":"horizontal","tiles":[{"width":0.5},{"width":0.5}]},{"height":0.5,"layoutDirection":"horizontal","tiles":[{"width":0.5},{"width":0.5}]}]}
 
 [Windows]
 ElectricBorderCooldown=50
